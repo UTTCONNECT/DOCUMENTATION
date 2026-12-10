@@ -14,9 +14,9 @@ repositorios `utt_connect-backend` y `utt_connect-frontend`.
 
 | Suite | Resultado |
 | --- | --- |
-| Backend · unitarias (`npm test -- --ci`) | 19 suites · 86 pruebas aprobadas |
-| Backend · integración/API (`npm run test:e2e -- --ci`) | 1 suite · 7 pruebas aprobadas |
-| Backend · cobertura (`npm test -- --ci --coverage`) | 40.76 % statements |
+| Backend · unitarias (`npm test -- --ci`) | 22 suites · 94 pruebas aprobadas |
+| Backend · integración/API (`npm run test:e2e -- --ci`) | 1 suite · 8 pruebas aprobadas |
+| Backend · cobertura (`npm test -- --ci --coverage`) | 41.9 % statements |
 | Frontend · unitarias (`npx ng test --watch=false`) | 11 archivos · 31 pruebas aprobadas |
 | Backend · build (`npm run build`) | Correcto |
 | Frontend · build (`npm run build`) | Correcto |
@@ -29,8 +29,18 @@ repositorios `utt_connect-backend` y `utt_connect-frontend`.
 Ambos pipelines ejecutan instalación, compilación y pruebas en cada push y
 pull request hacia `main`/`master`.
 
+## Monitoreo y observabilidad
+
+La opción A de monitoreo está implementada: el backend expone `GET /metrics`
+en formato Prometheus mediante `@prometheus-io/client` (CPU, memoria, event
+loop, GC y métricas HTTP `http_requests_total` / `http_request_duration_seconds`).
+La configuración de Prometheus y Grafana vive en `monitoring/` del backend.
+Si se define `METRICS_TOKEN`, el endpoint exige `Authorization: Bearer <token>`.
+
 ## Incidentes y problemas conocidos
 
 Ver [incidentes-y-problemas-conocidos.md](./incidentes-y-problemas-conocidos.md),
 que incluye la restricción de dominios institucionales, la habilitación
-temporal de `@gmail.com` y las fechas de creación en Jira.
+temporal de `@gmail.com`, las fechas de creación en Jira, los problemas de
+diseño frente a Figma (**I-07**) y la trazabilidad de autoría en Git (**I-08**),
+con evidencia visual en [`assets/diseno`](./assets/diseno).

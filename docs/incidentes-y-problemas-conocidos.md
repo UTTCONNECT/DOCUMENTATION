@@ -58,3 +58,37 @@ La cobertura global del backend es cercana al 41 %, concentrada en servicios,
 guardas y utilidades. Controladores, módulos y arranque no están cubiertos. No
 se declara una cobertura total; el objetivo de la Unidad 2 fue estabilizar y
 automatizar las suites existentes.
+
+## I-07 · Problemas de diseño y fidelidad con Figma
+
+**Descripción.** Durante la implementación de la interfaz se detectaron
+diferencias entre el diseño de Figma y lo que se estaba construyendo:
+espaciados, jerarquía tipográfica, colores y estados, comportamiento
+responsivo y algunos componentes que no correspondían al mockup. Corregir
+esas diferencias requirió varias iteraciones y rehacer pantallas, lo que
+provocó demora en la entrega del frontend.
+
+**Decisión.** Se trabajó en ajustes sucesivos para acercar la implementación
+al diseño de referencia. Las capturas de las pantallas trabajadas se anexan en
+[`assets/diseno`](./assets/diseno) como evidencia del proceso y del estado
+visual.
+
+**Implicación.** El resultado final mejoró respecto a la primera versión, pero
+pueden persistir diferencias menores con Figma. Se recomienda una revisión
+visual contra el archivo de diseño antes de la entrega final.
+
+## I-08 · Autoría en el historial de Git
+
+**Descripción.** El historial del repositorio frontend muestra principalmente
+commits de Meredith, aunque el trabajo fue en conjunto. La causa es que el
+flujo de integración concentró los commits en una sola cuenta: el equipo
+trabajó en pair programming, revisión y aportes por módulo, pero no todos
+tenían Git/permisos configurados y no se usaron trailers `Co-authored-by`.
+
+**Decisión.** La distribución real del trabajo se documentó en Jira
+(UC-134 a UC-148) por módulo y responsable. El historial de Git no debe
+interpretarse como autoría exclusiva.
+
+**Implicación.** Para futuros trabajos se recomienda que cada integrante
+commitee desde su cuenta y que se usen trailers `Co-authored-by` cuando el
+trabajo sea conjunto.
